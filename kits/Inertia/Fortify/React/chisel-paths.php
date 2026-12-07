@@ -19,7 +19,7 @@ return [
         'resources/js/hooks/use-two-factor-auth.ts',
     ],
 
-    'two_factor_otp_package' => 'input-otp',
+    'two_factor_otp_package' => null,
 
     'passkey_files' => [
         'resources/js/components/passkey-item.tsx',
