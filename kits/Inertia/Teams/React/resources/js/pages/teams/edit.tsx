@@ -206,7 +206,7 @@ export default function TeamEdit({
                                                     data-test="member-role-trigger"
                                                 >
                                                     {member.role_label}
-                                                    <ChevronDown className="ml-2 h-4 w-4 opacity-50" />
+                                                    <ChevronDown className="ms-2 h-4 w-4 opacity-50" />
                                                 </Button>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent>

@@ -73,8 +73,8 @@ export function TeamSwitcher({ inHeader = false }: TeamSwitcherProps) {
                     <div
                         className={
                             inHeader
-                                ? 'grid flex-1 text-left text-sm leading-tight'
-                                : 'grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden'
+                                ? 'grid flex-1 text-start text-sm leading-tight'
+                                : 'grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden'
                         }
                     >
                         <span
@@ -91,7 +91,7 @@ export function TeamSwitcher({ inHeader = false }: TeamSwitcherProps) {
                         className={
                             inHeader
                                 ? 'size-4 opacity-50'
-                                : 'ml-auto group-data-[collapsible=icon]:hidden'
+                                : 'ms-auto group-data-[collapsible=icon]:hidden'
                         }
                     />
                 </Button>
@@ -125,8 +125,8 @@ export function TeamSwitcher({ inHeader = false }: TeamSwitcherProps) {
                             <Check
                                 className={
                                     inHeader
-                                        ? 'ml-auto size-4'
-                                        : 'ml-auto h-4 w-4'
+                                        ? 'ms-auto size-4'
+                                        : 'ms-auto h-4 w-4'
                                 }
                             />
                         )}

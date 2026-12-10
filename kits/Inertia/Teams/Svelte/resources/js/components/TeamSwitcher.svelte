@@ -90,8 +90,8 @@
                 />
                 <div
                     class={inHeader
-                        ? 'grid flex-1 text-left text-sm leading-tight'
-                        : 'grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden'}
+                        ? 'grid flex-1 text-start text-sm leading-tight'
+                        : 'grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden'}
                 >
                     <span
                         class={inHeader
@@ -104,7 +104,7 @@
                 <ChevronsUpDown
                     class={inHeader
                         ? 'size-4 opacity-50'
-                        : 'ml-auto size-4 group-data-[collapsible=icon]:hidden'}
+                        : 'ms-auto size-4 group-data-[collapsible=icon]:hidden'}
                 />
             </Button>
         {/snippet}
@@ -137,8 +137,8 @@
                         {#if currentTeam?.id === team.id}
                             <Check
                                 class={inHeader
-                                    ? 'ml-auto size-4'
-                                    : 'ml-auto h-4 w-4'}
+                                    ? 'ms-auto size-4'
+                                    : 'ms-auto h-4 w-4'}
                             />
                         {/if}
                     </button>

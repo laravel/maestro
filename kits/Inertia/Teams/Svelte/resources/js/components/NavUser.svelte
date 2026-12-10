@@ -35,7 +35,7 @@
                         data-state={props['data-state']}
                     >
                         <UserInfo {user} team={currentTeam} />
-                        <ChevronsUpDown class="ml-auto size-4" />
+                        <ChevronsUpDown class="ms-auto size-4" />
                     </SidebarMenuButton>
                 {/snippet}
             </DropdownMenuTrigger>
