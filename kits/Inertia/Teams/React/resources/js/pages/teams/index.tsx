@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import {
     Tooltip,
     TooltipContent,
-    TooltipProvider,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { edit, index } from '@/routes/teams';
@@ -78,11 +77,11 @@ export default function TeamsIndex({ teams }: Props) {
                                     </div>
                                 </div>
 
-                                <TooltipProvider>
-                                    <div className="flex items-center gap-2">
-                                        {canLeaveTeam ? (
-                                            <Tooltip>
-                                                <TooltipTrigger asChild>
+                                <div className="flex items-center gap-2">
+                                    {canLeaveTeam ? (
+                                        <Tooltip>
+                                            <TooltipTrigger
+                                                render={
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
@@ -92,63 +91,67 @@ export default function TeamsIndex({ teams }: Props) {
                                                                 team,
                                                             )
                                                         }
-                                                    >
-                                                        <LogOut className="h-4 w-4" />
-                                                    </Button>
-                                                </TooltipTrigger>
-                                                <TooltipContent>
-                                                    <p>Leave team</p>
-                                                </TooltipContent>
-                                            </Tooltip>
-                                        ) : null}
+                                                    />
+                                                }
+                                            >
+                                                <LogOut className="h-4 w-4" />
+                                            </TooltipTrigger>
+                                            <TooltipContent>
+                                                <p>Leave team</p>
+                                            </TooltipContent>
+                                        </Tooltip>
+                                    ) : null}
 
-                                        {team.role === 'member' ? (
-                                            <Tooltip>
-                                                <TooltipTrigger asChild>
+                                    {team.role === 'member' ? (
+                                        <Tooltip>
+                                            <TooltipTrigger
+                                                render={
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
                                                         data-test="team-view-button"
-                                                        asChild
-                                                    >
-                                                        <Link
-                                                            href={edit(
-                                                                team.slug,
-                                                            )}
-                                                        >
-                                                            <Eye className="h-4 w-4" />
-                                                        </Link>
-                                                    </Button>
-                                                </TooltipTrigger>
-                                                <TooltipContent>
-                                                    <p>View team</p>
-                                                </TooltipContent>
-                                            </Tooltip>
-                                        ) : (
-                                            <Tooltip>
-                                                <TooltipTrigger asChild>
+                                                        render={
+                                                            <Link
+                                                                href={edit(
+                                                                    team.slug,
+                                                                )}
+                                                            />
+                                                        }
+                                                    />
+                                                }
+                                            >
+                                                <Eye className="h-4 w-4" />
+                                            </TooltipTrigger>
+                                            <TooltipContent>
+                                                <p>View team</p>
+                                            </TooltipContent>
+                                        </Tooltip>
+                                    ) : (
+                                        <Tooltip>
+                                            <TooltipTrigger
+                                                render={
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
                                                         data-test="team-edit-button"
-                                                        asChild
-                                                    >
-                                                        <Link
-                                                            href={edit(
-                                                                team.slug,
-                                                            )}
-                                                        >
-                                                            <Pencil className="h-4 w-4" />
-                                                        </Link>
-                                                    </Button>
-                                                </TooltipTrigger>
-                                                <TooltipContent>
-                                                    <p>Edit team</p>
-                                                </TooltipContent>
-                                            </Tooltip>
-                                        )}
-                                    </div>
-                                </TooltipProvider>
+                                                        render={
+                                                            <Link
+                                                                href={edit(
+                                                                    team.slug,
+                                                                )}
+                                                            />
+                                                        }
+                                                    />
+                                                }
+                                            >
+                                                <Pencil className="h-4 w-4" />
+                                            </TooltipTrigger>
+                                            <TooltipContent>
+                                                <p>Edit team</p>
+                                            </TooltipContent>
+                                        </Tooltip>
+                                    )}
+                                </div>
                             </div>
                         );
                     })}
