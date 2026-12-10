@@ -147,4 +147,30 @@ class DashboardTest extends TestCase
             'id' => $invitation->id,
         ]);
     }
+
+    public function test_dashboard_excludes_owner_invitations()
+    {
+        $owner = User::factory()->create();
+        $invitedUser = User::factory()->create(['email' => 'invited@example.com']);
+        $team = Team::factory()->create();
+
+        $team->members()->attach($owner, ['role' => TeamRole::Owner->value]);
+
+        TeamInvitation::factory()->create([
+            'team_id' => $team->id,
+            'email' => 'invited@example.com',
+            'role' => TeamRole::Owner,
+            'invited_by' => $owner->id,
+        ]);
+
+        $response = $this
+            ->actingAs($invitedUser)
+            ->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('{{dashboard}}')
+            ->has('pendingInvitations', 0),
+        );
+    }
 }
