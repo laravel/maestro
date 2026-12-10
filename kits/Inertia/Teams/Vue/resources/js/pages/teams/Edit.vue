@@ -206,7 +206,7 @@ const confirmCancelInvitation = (invitation: TeamInvitation) => {
                                 >
                                     {{ member.role_label }}
                                     <ChevronDown
-                                        class="ml-2 h-4 w-4 opacity-50"
+                                        class="ms-2 h-4 w-4 opacity-50"
                                     />
                                 </Button>
                             </DropdownMenuTrigger>

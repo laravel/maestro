@@ -132,7 +132,7 @@
                     <div class="absolute inset-0 grid grid-cols-5 opacity-50">
                         {#each { length: 5 } as _, i (i)}
                             <div
-                                class="border-r border-border last:border-r-0"
+                                class="border-e border-border last:border-e-0"
                             ></div>
                         {/each}
                     </div>
@@ -236,7 +236,7 @@
                                             twoFactorAuth.state
                                                 .manualSetupKey || '',
                                         )}
-                                    class="relative block h-auto border-l border-border px-3 hover:bg-muted"
+                                    class="relative block h-auto border-s border-border px-3 hover:bg-muted"
                                 >
                                     {#if copied}
                                         <Check class="w-4 text-green-500" />
