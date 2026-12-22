@@ -101,14 +101,10 @@ export default function DeleteUser() {
                                         </DialogClose>
 
                                         <Button
+                                            type="submit"
                                             variant="destructive"
                                             disabled={processing}
-                                            render={
-                                                <button
-                                                    type="submit"
-                                                    data-test="confirm-delete-user-button"
-                                                />
-                                            }
+                                            data-test="confirm-delete-user-button"
                                         >
                                             Delete account
                                         </Button>

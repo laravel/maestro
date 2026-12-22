@@ -3,10 +3,6 @@ import * as OTPInputPrimitive from "@ui-sdk/react/otp-input"
 import { cn } from "@/lib/utils"
 import { MinusIcon } from "lucide-react"
 
-const REGEXP_ONLY_DIGITS = /^\d+$/
-const REGEXP_ONLY_CHARS = /^[a-zA-Z]+$/
-const REGEXP_ONLY_DIGITS_AND_CHARS = /^[a-zA-Z0-9]+$/
-
 function InputOTP({
   className,
   containerClassName,
@@ -78,18 +74,9 @@ function InputOTPSeparator({
       className="flex items-center [&_svg:not([class*='size-'])]:size-4"
       {...props}
     >
-      <MinusIcon
-      />
+      <MinusIcon />
     </OTPInputPrimitive.OTPInputSeparator>
   )
 }
 
-export {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-  InputOTPSeparator,
-  REGEXP_ONLY_CHARS,
-  REGEXP_ONLY_DIGITS,
-  REGEXP_ONLY_DIGITS_AND_CHARS,
-}
+export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }
