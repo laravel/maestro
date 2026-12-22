@@ -90,6 +90,23 @@ class TeamMemberTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_team_owner_cannot_be_removed(): void
+    {
+        $owner = User::factory()->create();
+        $team = Team::factory()->create();
+
+        $team->members()->attach($owner, ['role' => TeamRole::Owner->value]);
+
+        $this->actingAs($owner);
+
+        Livewire::test('pages::teams.remove-member-modal', ['team' => $team])
+            ->set('memberId', $owner->id)
+            ->call('removeMember')
+            ->assertForbidden();
+
+        $this->assertTrue($owner->fresh()->belongsToTeam($team));
+    }
+
     public function test_removed_members_current_team_is_set_to_personal_team(): void
     {
         $owner = User::factory()->create();
