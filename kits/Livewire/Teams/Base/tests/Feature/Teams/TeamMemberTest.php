@@ -129,4 +129,20 @@ class TeamMemberTest extends TestCase
 
         $this->assertSame(TeamRole::Member, $member->fresh()->teamRole($team));
     }
+
+    public function test_team_owner_role_cannot_be_changed(): void
+    {
+        $owner = User::factory()->create();
+        $team = Team::factory()->create();
+
+        $team->members()->attach($owner, ['role' => TeamRole::Owner->value]);
+
+        $this->actingAs($owner);
+
+        Livewire::test('pages::teams.edit', ['team' => $team])
+            ->call('updateMember', $owner->id, TeamRole::Member->value)
+            ->assertForbidden();
+
+        $this->assertSame(TeamRole::Owner, $owner->fresh()->teamRole($team));
+    }
 }
