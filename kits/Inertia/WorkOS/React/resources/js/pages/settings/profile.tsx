@@ -73,7 +73,9 @@ export default function Profile() {
                             </div>
 
                             <div className="flex items-center gap-4">
-                                <Button disabled={processing}>Save</Button>
+                                <Button type="submit" disabled={processing}>
+                                    Save
+                                </Button>
                             </div>
                         </>
                     )}

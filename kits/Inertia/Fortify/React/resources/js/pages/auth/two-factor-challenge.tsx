@@ -1,5 +1,4 @@
 import { Form, Head, setLayoutProps } from '@inertiajs/react';
-import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useMemo, useState } from 'react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -82,9 +81,11 @@ export default function TwoFactorChallenge() {
                                             name="code"
                                             maxLength={OTP_MAX_LENGTH}
                                             value={code}
-                                            onChange={(value) => setCode(value)}
+                                            onValueChange={(value) =>
+                                                setCode(value)
+                                            }
                                             disabled={processing}
-                                            pattern={REGEXP_ONLY_DIGITS}
+                                            pattern="digits"
                                             autoFocus
                                         >
                                             <InputOTPGroup>

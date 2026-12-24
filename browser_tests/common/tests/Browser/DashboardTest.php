@@ -25,11 +25,20 @@ test('authenticated users can visit the dashboard', function () {
 test('authenticated users can toggle the sidebar on mobile', function () {
     actingAs(User::factory()->create());
 
-    visit(route('dashboard'))->on()->mobile()
+    $sidebar = '[data-sidebar="sidebar"][data-mobile="true"], [data-flux-sidebar]:not([data-flux-sidebar-collapsed-mobile])';
+
+    $page = visit(route('dashboard'))->on()->mobile()
         ->click('[data-sidebar="trigger"], [data-flux-sidebar-toggle]')
-        ->assertVisible('[data-sidebar="sidebar"][data-mobile="true"], [data-flux-sidebar]:not([data-flux-sidebar-collapsed-mobile])')
-        ->click('[data-slot="sheet-overlay"], [data-flux-sidebar-backdrop], button[aria-label="Close"]')
-        ->assertMissing('[data-sidebar="sidebar"][data-mobile="true"], [data-flux-sidebar]:not([data-flux-sidebar-collapsed-mobile])')
+        ->assertVisible($sidebar);
+
+    // The UI SDK sheet covers the center of its backdrop, so close it with Escape instead.
+    if ($page->script('document.querySelector(\'[data-slot="dialog-backdrop"]\') !== null')) {
+        $page->keys($sidebar, 'Escape');
+    } else {
+        $page->click('[data-slot="sheet-overlay"], [data-flux-sidebar-backdrop], button[aria-label="Close"]');
+    }
+
+    $page->assertMissing($sidebar)
         ->assertNoConsoleLogs()
         ->assertNoJavaScriptErrors();
 });
