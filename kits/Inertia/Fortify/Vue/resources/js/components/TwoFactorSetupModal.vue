@@ -32,14 +32,14 @@ type Props = {
 const { resolvedAppearance } = useAppearance();
 
 const props = defineProps<Props>();
-const isOpen = defineModel<boolean>('isOpen');
+const isOpen = defineModel<boolean>('isOpen', { required: true });
 
 const { copy, copied } = useClipboard();
 const { qrCodeSvg, manualSetupKey, clearSetupData, fetchSetupData, errors } =
     useTwoFactorAuth();
 
 const showVerificationStep = ref(false);
-const code = ref<string>('');
+const code = ref<string | undefined>('');
 
 const pinInputContainerRef = useTemplateRef('pinInputContainerRef');
 
@@ -284,7 +284,9 @@ watch(
                                 <Button
                                     type="submit"
                                     class="w-auto flex-1"
-                                    :disabled="processing || code.length < 6"
+                                    :disabled="
+                                        processing || (code?.length ?? 0) < 6
+                                    "
                                 >
                                     Confirm
                                 </Button>

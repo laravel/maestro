@@ -26,6 +26,10 @@ declare module '@inertiajs/core' {
 }
 
 declare module 'vue' {
+    interface ComponentCustomProps {
+        passwordrules?: string;
+    }
+
     interface GlobalDirectives {
         vFocus: Directive<HTMLElement, boolean | undefined>;
     }

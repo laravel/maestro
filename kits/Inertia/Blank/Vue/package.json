@@ -8,7 +8,7 @@
         "dev": "vp dev",
         "check": "vp check",
         "check:fix": "vp check --fix",
-        "types:check": "vue-tsc --noEmit"
+        "types:check": "node node_modules/typescript/bin/tsc -p tsconfig.vue.json --noEmit --runExternalCode"
     },
     "dependencies": {
         "@inertiajs/vite": "^3.12.0",
@@ -20,15 +20,16 @@
         "laravel-vite-plugin": "^3.2.2",
         "tailwind-merge": "^3.7.3",
         "tailwindcss": "^4.3.5",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
         "vue": "^3.5.48"
     },
     "devDependencies": {
         "@laravel/vite-plugin-wayfinder": "^0.1.15",
         "@types/node": "^22.13.5",
-        "vite-plus": "1.12.0",
-        "vue-tsc": "~3.3.13"
+        "@typescript/typescript6": "^6.0.2",
+        "@vue/content-mapper": "4.0.0-alpha.20",
+        "vite-plus": "1.12.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.6",

@@ -1,10 +1,15 @@
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
+import ts from '@typescript/typescript6';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+import { registerTS } from 'vue/compiler-sfc';
+
+// Vue 3.5.48 cannot resolve imported prop types with TypeScript 7 (vuejs/core#16756)...
+registerTS(() => ts);
 
 export default defineConfig({
     plugins: lazyPlugins(() => [

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
+import type { AcceptableValue } from 'reka-ui';
 import { ref } from 'vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
@@ -35,7 +36,7 @@ const emit = defineEmits<{
     'update:open': [value: boolean];
 }>();
 
-const inviteRole = ref('member');
+const inviteRole = ref<AcceptableValue>('member');
 const formKey = ref(0);
 
 function handleOpenChange(value: boolean) {

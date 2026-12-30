@@ -27,7 +27,7 @@ const emit = defineEmits<{
     'update:open': [value: boolean];
 }>();
 
-const confirmationName = ref('');
+const confirmationName = ref<string | number>('');
 const formKey = ref(0);
 
 const canDeleteTeam = computed(() => {
