@@ -33,7 +33,7 @@
         "svelte-check": "^4.1.4",
         "typescript": "^5.7.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-        "vite-plus": "1.8.0"
+        "vite-plus": "1.12.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
