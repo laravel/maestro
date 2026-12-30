@@ -140,8 +140,10 @@
                         <Button
                             type="submit"
                             disabled={processing}
-                            data-test="team-save-button">Save</Button
+                            data-test="team-save-button"
                         >
+                            Save
+                        </Button>
                     </div>
                 {/snippet}
             </Form>
@@ -155,9 +157,11 @@
             <Heading
                 variant="small"
                 title="Team members"
-                description={permissions.canCreateInvitation
-                    ? 'Manage who belongs to this team'
-                    : ''}
+                description={
+                    permissions.canCreateInvitation
+                        ? 'Manage who belongs to this team'
+                        : ''
+                }
             />
 
             {#if permissions.canCreateInvitation}
@@ -184,9 +188,9 @@
                                     alt={member.name}
                                 />
                             {/if}
-                            <AvatarFallback
-                                >{getInitials(member.name)}</AvatarFallback
-                            >
+                            <AvatarFallback>
+                                {getInitials(member.name)}
+                            </AvatarFallback>
                         </Avatar>
 
                         <div>
@@ -198,7 +202,10 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        {#if member.role !== 'owner' && permissions.canUpdateMember}
+                        {#if
+                            member.role !== 'owner' &&
+                            permissions.canUpdateMember
+                        }
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     {#snippet children(props)}
@@ -206,9 +213,9 @@
                                             variant="outline"
                                             size="sm"
                                             onclick={props.onclick}
-                                            aria-expanded={props[
-                                                'aria-expanded'
-                                            ]}
+                                            aria-expanded={
+                                                props['aria-expanded']
+                                            }
                                             data-state={props['data-state']}
                                             data-test="member-role-trigger"
                                         >
@@ -243,12 +250,15 @@
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         {:else}
-                            <Badge variant="secondary"
-                                >{member.role_label}</Badge
-                            >
+                            <Badge variant="secondary">
+                                {member.role_label}
+                            </Badge>
                         {/if}
 
-                        {#if member.role !== 'owner' && permissions.canRemoveMember}
+                        {#if
+                            member.role !== 'owner' &&
+                            permissions.canRemoveMember
+                        }
                             <TooltipProvider delayDuration={0}>
                                 <Tooltip>
                                     <TooltipTrigger>

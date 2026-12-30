@@ -179,9 +179,11 @@
                                 >
                                     <div
                                         class="flex aspect-square size-full items-center justify-center [&>svg]:size-full"
-                                        style={resolvedAppearance() === 'dark'
-                                            ? 'filter: invert(1) brightness(1.5)'
-                                            : undefined}
+                                        style={
+                                            resolvedAppearance() === 'dark'
+                                                ? 'filter: invert(1) brightness(1.5)'
+                                                : undefined
+                                        }
                                     >
                                         <img
                                             src={qrCodeDataUrl}
@@ -206,9 +208,9 @@
                         <div
                             class="absolute inset-0 top-1/2 h-px w-full bg-border"
                         ></div>
-                        <span class="relative bg-card px-2 py-1"
-                            >or, enter the code manually</span
-                        >
+                        <span class="relative bg-card px-2 py-1">
+                            or, enter the code manually
+                        </span>
                     </div>
 
                     <div
@@ -235,7 +237,8 @@
                                         copyToClipboard(
                                             twoFactorAuth.state
                                                 .manualSetupKey || '',
-                                        )}
+                                        )
+                                    }
                                     class="relative block h-auto border-l border-border px-3 hover:bg-muted"
                                 >
                                     {#if copied}
@@ -278,9 +281,11 @@
                                     </InputOTPGroup>
                                 </InputOTP>
                                 <InputError
-                                    message={formErrors?.[
-                                        'confirmTwoFactorAuthentication.code'
-                                    ]}
+                                    message={
+                                        formErrors?.[
+                                            'confirmTwoFactorAuthentication.code'
+                                        ]
+                                    }
                                 />
                             </div>
 
@@ -290,7 +295,8 @@
                                     variant="outline"
                                     class="w-auto flex-1"
                                     onclick={() =>
-                                        (showVerificationStep = false)}
+                                        (showVerificationStep = false)
+                                    }
                                     disabled={processing}
                                 >
                                     Back

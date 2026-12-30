@@ -34,9 +34,9 @@
         </div>
         <Dialog>
             <DialogTrigger>
-                <Button variant="destructive" data-test="delete-user-button"
-                    >Delete account</Button
-                >
+                <Button variant="destructive" data-test="delete-user-button">
+                    Delete account
+                </Button>
             </DialogTrigger>
             <DialogContent>
                 <Form
@@ -46,9 +46,9 @@
                 >
                     {#snippet children({ errors, processing })}
                         <div class="space-y-3">
-                            <DialogTitle
-                                >Are you sure you want to delete your account?</DialogTitle
-                            >
+                            <DialogTitle>
+                                Are you sure you want to delete your account?
+                            </DialogTitle>
                             <DialogDescription>
                                 Once your account is deleted, all of its
                                 resources and data will also be permanently
@@ -59,9 +59,9 @@
                         </div>
 
                         <div class="grid gap-2">
-                            <Label for="password" class="sr-only"
-                                >Password</Label
-                            >
+                            <Label for="password" class="sr-only">
+                                Password
+                            </Label>
                             <PasswordInput
                                 id="password"
                                 name="password"

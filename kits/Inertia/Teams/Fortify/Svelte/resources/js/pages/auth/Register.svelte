@@ -108,13 +108,15 @@
         <div class="text-center text-sm text-muted-foreground">
             Already have an account?
             <TextLink
-                href={teamInvitation
-                    ? login.url({
-                          query: {
-                              invitation: teamInvitation.code,
-                          },
-                      })
-                    : login()}
+                href={
+                    teamInvitation
+                        ? login.url({
+                              query: {
+                                  invitation: teamInvitation.code,
+                              },
+                          })
+                        : login()
+                }
                 class="underline underline-offset-4"
                 data-test="team-invitation-login-link"
             >

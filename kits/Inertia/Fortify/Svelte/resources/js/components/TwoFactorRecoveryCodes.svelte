@@ -67,7 +67,10 @@
                 {isRecoveryCodesVisible ? 'Hide' : 'View'} recovery codes
             </Button>
 
-            {#if isRecoveryCodesVisible && twoFactorAuth.state.recoveryCodesList.length}
+            {#if
+                isRecoveryCodesVisible &&
+                twoFactorAuth.state.recoveryCodesList.length
+            }
                 <Form
                     {...regenerateRecoveryCodes.form()}
                     options={{ preserveScroll: true }}
@@ -109,7 +112,10 @@
                                 {/each}
                             </div>
                         {:else}
-                            {#each twoFactorAuth.state.recoveryCodesList as code, index (index)}
+                            {#each
+                                twoFactorAuth.state
+                                    .recoveryCodesList as code, index (index)
+                            }
                                 <div>{code}</div>
                             {/each}
                         {/if}
@@ -117,7 +123,8 @@
                     <p class="text-xs text-muted-foreground select-none">
                         Each recovery code can be used once to access your
                         account and will be removed after use. If you need more,
-                        click <span class="font-bold">Regenerate codes</span> above.
+                        click
+                        <span class="font-bold">Regenerate codes</span> above.
                     </p>
                 </div>
             {/if}
