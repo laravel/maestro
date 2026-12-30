@@ -22,7 +22,7 @@ const props = defineProps<{
     passwordRules: string;
 }>();
 
-const inputEmail = ref<string | number>(props.email);
+const inputEmail = ref(props.email);
 </script>
 
 <template>

@@ -78,8 +78,7 @@ const handleCancel = () => {
             <Input
                 id="passkey-name"
                 type="text"
-                :model-value="name"
-                @update:model-value="name = String($event)"
+                v-model="name"
                 placeholder="e.g., MacBook Pro, iPhone"
                 class="mt-1 block w-full border-foreground/20"
                 v-focus
