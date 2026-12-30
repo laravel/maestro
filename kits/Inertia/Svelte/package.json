@@ -13,7 +13,7 @@
     "dependencies": {
         "@inertiajs/svelte": "^3.0.0",
         "@inertiajs/vite": "^3.0.0",
-        "@lucide/svelte": "^1.35.0",
+        "@lucide/svelte": "~1.96.0",
         "bits-ui": "^2.15.0",
         "clsx": "^2.1.1",
         "laravel-vite-plugin": "^3.1",
@@ -31,8 +31,8 @@
         "concurrently": "^10.0.3",
         "svelte-check": "^4.1.4",
         "typescript": "^5.7.2",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-        "vite-plus": "1.8.0"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+        "vite-plus": "1.12.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
@@ -44,6 +44,6 @@
         "lightningcss-win32-x64-msvc": "^1.29.1"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
     }
 }

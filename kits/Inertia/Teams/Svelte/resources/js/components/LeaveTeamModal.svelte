@@ -55,8 +55,10 @@
                 variant="destructive"
                 disabled={processing}
                 onclick={leaveTeam}
-                data-test="leave-team-confirm">Leave team</Button
+                data-test="leave-team-confirm"
             >
+                Leave team
+            </Button>
         </DialogFooter>
     </DialogContent>
 </Dialog>

@@ -58,8 +58,8 @@
                         <div class="space-y-1">
                             <p class="font-medium">{invitation.team.name}</p>
                             <p class="text-sm text-muted-foreground">
-                                {invitation.inviterName} invited you to join this
-                                team.
+                                {invitation.inviterName} invited you to join
+                                this team.
                             </p>
                         </div>
 

@@ -44,8 +44,8 @@
         <div class="space-y-3">
             <DialogTitle>Remove team member</DialogTitle>
             <DialogDescription>
-                Are you sure you want to remove <strong>{member?.name}</strong> from
-                this team?
+                Are you sure you want to remove
+                <strong>{member?.name}</strong> from this team?
             </DialogDescription>
         </div>
 
@@ -58,8 +58,10 @@
                 variant="destructive"
                 disabled={processing}
                 onclick={removeMember}
-                data-test="remove-member-confirm">Remove member</Button
+                data-test="remove-member-confirm"
             >
+                Remove member
+            </Button>
         </DialogFooter>
     </DialogContent>
 </Dialog>

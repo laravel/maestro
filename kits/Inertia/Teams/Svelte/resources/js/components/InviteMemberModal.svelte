@@ -117,8 +117,10 @@
                         <Button
                             type="submit"
                             disabled={processing}
-                            data-test="invite-submit">Send invitation</Button
+                            data-test="invite-submit"
                         >
+                            Send invitation
+                        </Button>
                     </DialogFooter>
                 {/snippet}
             </Form>

@@ -44,9 +44,8 @@
         <div class="space-y-3">
             <DialogTitle>Cancel invitation</DialogTitle>
             <DialogDescription class="mb-3">
-                Are you sure you want to cancel the invitation for <strong
-                    >{invitation?.email}</strong
-                >?
+                Are you sure you want to cancel the invitation for
+                <strong>{invitation?.email}</strong>?
             </DialogDescription>
         </div>
 
@@ -59,8 +58,10 @@
                 variant="destructive"
                 disabled={processing}
                 onclick={cancelInvitation}
-                data-test="cancel-invitation-confirm">Cancel invitation</Button
+                data-test="cancel-invitation-confirm"
             >
+                Cancel invitation
+            </Button>
         </DialogFooter>
     </DialogContent>
 </Dialog>

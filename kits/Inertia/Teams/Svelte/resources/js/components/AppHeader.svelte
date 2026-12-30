@@ -178,7 +178,9 @@
                                     {/if}
                                     {item.title}
                                 </Link>
-                                {#if url.isCurrentUrl(item.href, url.currentUrl)}
+                                {#if
+                                    url.isCurrentUrl(item.href, url.currentUrl)
+                                }
                                     <div
                                         class="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white"
                                     ></div>
@@ -212,11 +214,11 @@
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 {...props}
-                                                class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9 group cursor-pointer"
+                                                class="group inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
                                             >
-                                                <span class="sr-only"
-                                                    >{item.title}</span
-                                                >
+                                                <span class="sr-only">
+                                                    {item.title}
+                                                </span>
                                                 <item.icon
                                                     class="size-5 opacity-80 group-hover:opacity-100"
                                                 />

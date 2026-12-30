@@ -87,8 +87,10 @@
                         <Button
                             type="submit"
                             disabled={processing}
-                            data-test="create-team-submit">Create team</Button
+                            data-test="create-team-submit"
                         >
+                            Create team
+                        </Button>
                     </DialogFooter>
                 {/snippet}
             </Form>

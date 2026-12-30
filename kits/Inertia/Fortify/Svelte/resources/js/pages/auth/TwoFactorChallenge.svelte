@@ -79,11 +79,11 @@
                     </div>
                     <InputError message={errors.code} />
                 </div>
-                <Button type="submit" class="w-full" disabled={processing}
-                    >Continue</Button
-                >
+                <Button type="submit" class="w-full" disabled={processing}>
+                    Continue
+                </Button>
                 <div class="text-center text-sm text-muted-foreground">
-                    <span>or you can </span>
+                    <span>or you can</span>
                     <button
                         type="button"
                         class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
@@ -104,12 +104,12 @@
                     required
                 />
                 <InputError message={errors.recovery_code} />
-                <Button type="submit" class="w-full" disabled={processing}
-                    >Continue</Button
-                >
+                <Button type="submit" class="w-full" disabled={processing}>
+                    Continue
+                </Button>
 
                 <div class="text-center text-sm text-muted-foreground">
-                    <span>or you can </span>
+                    <span>or you can</span>
                     <button
                         type="button"
                         class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"

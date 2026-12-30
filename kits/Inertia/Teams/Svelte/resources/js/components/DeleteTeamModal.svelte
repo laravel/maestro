@@ -68,7 +68,8 @@
                                 oninput={(event) =>
                                     (confirmationName = (
                                         event.currentTarget as HTMLInputElement
-                                    ).value)}
+                                    ).value)
+                                }
                                 placeholder="Enter team name"
                                 autocomplete="off"
                                 data-test="delete-team-name"

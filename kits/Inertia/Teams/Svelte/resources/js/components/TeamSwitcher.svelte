@@ -75,51 +75,63 @@
         {#snippet children(props)}
             <Button
                 variant="ghost"
-                class={inHeader
-                    ? 'h-8 gap-1 px-2'
-                    : 'has-[>svg]:px-2 w-full justify-start px-2 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'}
+                class={
+                    inHeader
+                        ? 'h-8 gap-1 px-2'
+                        : 'has-[>svg]:px-2 w-full justify-start px-2 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                }
                 onclick={props.onclick}
                 aria-expanded={props['aria-expanded']}
                 data-state={props['data-state']}
                 data-test="team-switcher-trigger"
             >
                 <Users
-                    class={inHeader
-                        ? 'hidden'
-                        : 'hidden size-4 shrink-0 group-data-[collapsible=icon]:block'}
+                    class={
+                        inHeader
+                            ? 'hidden'
+                            : 'hidden size-4 shrink-0 group-data-[collapsible=icon]:block'
+                    }
                 />
                 <div
-                    class={inHeader
-                        ? 'grid flex-1 text-left text-sm leading-tight'
-                        : 'grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden'}
+                    class={
+                        inHeader
+                            ? 'grid flex-1 text-left text-sm leading-tight'
+                            : 'grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden'
+                    }
                 >
                     <span
-                        class={inHeader
-                            ? 'max-w-[120px] truncate font-medium'
-                            : 'truncate font-semibold'}
+                        class={
+                            inHeader
+                                ? 'max-w-[120px] truncate font-medium'
+                                : 'truncate font-semibold'
+                        }
                     >
                         {currentTeam?.name ?? 'Select team'}
                     </span>
                 </div>
                 <ChevronsUpDown
-                    class={inHeader
-                        ? 'size-4 opacity-50'
-                        : 'ml-auto size-4 group-data-[collapsible=icon]:hidden'}
+                    class={
+                        inHeader
+                            ? 'size-4 opacity-50'
+                            : 'ml-auto size-4 group-data-[collapsible=icon]:hidden'
+                    }
                 />
             </Button>
         {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent
-        class={inHeader
-            ? 'w-56'
-            : 'w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg'}
+        class={
+            inHeader
+                ? 'w-56'
+                : 'w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg'
+        }
         side={inHeader ? undefined : isMobile ? 'bottom' : 'right'}
         align={inHeader ? 'end' : 'start'}
         sideOffset={inHeader ? undefined : 4}
     >
-        <DropdownMenuLabel class="text-xs text-muted-foreground"
-            >Teams</DropdownMenuLabel
-        >
+        <DropdownMenuLabel class="text-xs text-muted-foreground">
+            Teams
+        </DropdownMenuLabel>
 
         {#each teams as team (team.id)}
             <DropdownMenuItem asChild>
@@ -136,9 +148,11 @@
                         {team.name}
                         {#if currentTeam?.id === team.id}
                             <Check
-                                class={inHeader
-                                    ? 'ml-auto size-4'
-                                    : 'ml-auto h-4 w-4'}
+                                class={
+                                    inHeader
+                                        ? 'ml-auto size-4'
+                                        : 'ml-auto h-4 w-4'
+                                }
                             />
                         {/if}
                     </button>

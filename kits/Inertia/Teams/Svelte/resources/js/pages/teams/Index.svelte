@@ -100,9 +100,9 @@
                             {/if}
                         </div>
 
-                        <span class="text-sm text-muted-foreground"
-                            >{team.roleLabel}</span
-                        >
+                        <span class="text-sm text-muted-foreground">
+                            {team.roleLabel}
+                        </span>
                     </div>
                 </div>
 
@@ -117,7 +117,8 @@
                                             size="sm"
                                             {...props}
                                             onclick={() =>
-                                                openLeaveTeamDialog(team)}
+                                                openLeaveTeamDialog(team)
+                                            }
                                             data-test="team-leave-button"
                                         >
                                             <LogOut class="h-4 w-4" />
