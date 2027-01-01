@@ -66,6 +66,10 @@
 
                     <flux:menu.separator />
 
+                    <x-appearance-switcher />
+
+                    <flux:menu.separator />
+
                     <flux:menu.radio.group>
                         <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                             {{ __('Settings') }}
