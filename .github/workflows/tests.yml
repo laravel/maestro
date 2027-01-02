@@ -190,6 +190,22 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Resolve Composer Cache
+        id: composer-cache
+        run: |
+          echo "dir=$(composer config --global cache-files-dir)" >> "$GITHUB_OUTPUT"
+          echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      # The kits have no lock files, so the weekly key picks up new package releases
+      - name: Restore Composer Downloads
+        id: composer-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-${{ matrix.php }}-${{ matrix.kit }}-${{ steps.composer-cache.outputs.week }}-${{ hashFiles('orchestrator/composer.lock', 'kits/**/composer.json') }}
+          restore-keys: |
+            composer-${{ runner.os }}-${{ matrix.php }}-${{ matrix.kit }}-
+
       - name: Configure Composer Auth
         env:
           CHISEL_TOKEN: ${{ secrets.CHISEL_TOKEN }}
@@ -227,6 +243,14 @@ jobs:
       - name: Setup Kit
         working-directory: ${{ matrix.path }}
         run: composer setup
+
+      # Pull requests can read caches from main, but not from each other
+      - name: Save Composer Downloads
+        if: github.ref == 'refs/heads/main' && steps.composer-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ steps.composer-restore.outputs.cache-primary-key }}
 
       - name: Run CI Checks
         working-directory: ${{ matrix.path }}

@@ -207,6 +207,17 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Resolve Composer Cache Directory
+        id: composer-cache
+        run: echo "dir=$(composer config --global cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      # Saved by tests.yml on main
+      - name: Restore Composer Downloads
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-8.4-${{ matrix.kit }}-
+
       - name: Configure Composer Auth
         env:
           CHISEL_TOKEN: ${{ secrets.CHISEL_TOKEN }}
