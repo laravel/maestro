@@ -92,13 +92,12 @@ jobs:
         id: composer-cache
         run: echo "dir=$(composer config --global cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Composer Downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      # Saved by tests.yml on main
+      - name: Restore Composer Downloads
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ runner.os }}-${{ hashFiles('orchestrator/composer.lock', 'kits/**/composer.json') }}
-          restore-keys: |
-            composer-${{ runner.os }}-
+          key: composer-${{ runner.os }}-8.4-${{ matrix.kit }}-
 
       - name: Cache Bun Downloads
         if: matrix.node
